@@ -1,0 +1,497 @@
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/SpaceMono-Regular.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/SpaceMono-Bold.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 700;
+}
+:root {
+  --ink: #292924;
+  --muted: #66665b;
+  --rule: #d4d2c6;
+  --sheet: #fafaf7;
+  --ember: #a14d35;
+  color-scheme: light;
+  scrollbar-color: #aaa99d var(--sheet);
+}
+body {
+  margin: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  font:
+    400 14px/1.65 "Space Mono",
+    monospace;
+}
+.paper-app {
+  width: min(100%, 680px);
+  margin: auto;
+  padding: 0 clamp(20px, 5vw, 38px) calc(94px + env(safe-area-inset-bottom));
+}
+.mast,
+.sheet header,
+.row,
+.actions,
+.seg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mast {
+  padding: calc(16px + env(safe-area-inset-top)) 0 14px;
+  border-bottom: 1px solid var(--rule);
+  min-height: 74px;
+}
+.mast > span:last-child,
+.mast button,
+small,
+.reading p,
+.page > p,
+.entry p {
+  color: var(--muted);
+}
+.brand {
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+.brand span {
+  color: var(--ember);
+}
+.mast > span:last-child,
+.mast button {
+  font-size: 12px;
+}
+.mast button {
+  max-width: 60%;
+  overflow-wrap: anywhere;
+}
+.paper-app button,
+.sheet button,
+.paper-app summary,
+.sheet select {
+  cursor: pointer;
+}
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+.paper-app button,
+.sheet button,
+summary {
+  min-height: 44px;
+}
+button:disabled {
+  cursor: default;
+}
+.entry,
+.reading {
+  text-align: center;
+  margin: auto;
+  max-width: 450px;
+}
+.entry {
+  padding: clamp(14px, 4vh, 50px) 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+}
+.globe {
+  width: min(72vw, 300px, 38svh);
+  height: auto;
+  touch-action: none;
+  cursor: grab;
+  aspect-ratio: 1;
+}
+h1,
+h2 {
+  font-weight: 400;
+}
+.entry h1,
+.page h1 {
+  font-size: clamp(23px, 5vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -1.5px;
+}
+.entry p {
+  margin: 12px auto 16px;
+  max-width: 36ch;
+}
+.primary,
+.seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--sheet);
+}
+.primary {
+  padding: 10px 22px;
+  border-radius: 3px;
+}
+.primary span {
+  margin-left: 12px;
+}
+.text-link,
+.actions button:not(.primary),
+.minor button,
+.sheet > button,
+.page a,
+.page button.back {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #aaa89a;
+}
+.your-air {
+  padding: 8px 0 12px;
+}
+.edition .stage {
+  height: clamp(330px, 48vh, 445px);
+}
+.reading {
+  animation: paper-in 0.35s ease-out;
+}
+.reading h1 {
+  font-size: 24px;
+  letter-spacing: -1px;
+  line-height: 1.4;
+}
+.reading h1 span {
+  display: block;
+  font-size: 15px;
+  letter-spacing: -0.25px;
+}
+.reading p {
+  font-size: 12px;
+  margin: 10px auto 4px;
+}
+.reading small {
+  display: block;
+}
+.reading .actions,
+.sheet .actions {
+  margin: 13px auto 0;
+  justify-content: center;
+  gap: 22px;
+}
+.minor {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.paper-app nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 680px);
+  z-index: 5;
+  background: var(--sheet);
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid var(--rule);
+  padding: 0 12px env(safe-area-inset-bottom);
+}
+.paper-app nav button {
+  position: relative;
+  flex: 1;
+  height: 59px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.paper-app nav button[aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.paper-app nav button[aria-current]:before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 32%;
+  right: 32%;
+  height: 2px;
+  background: var(--ember);
+}
+.page {
+  max-width: 520px;
+  margin: auto;
+  padding: 36px 0;
+  animation: paper-in 0.25s ease-out;
+}
+.page h1 {
+  margin: 0 0 22px;
+}
+.page h2,
+.sheet h2 {
+  font-size: 18px;
+  letter-spacing: -0.6px;
+}
+.page h2 {
+  margin: 16px 0;
+}
+.page p,
+.sheet p {
+  margin: 14px 0;
+}
+.page .back {
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.page .row,
+.search .row {
+  width: 100%;
+  text-align: left;
+  border-top: 1px solid var(--rule);
+  padding: 16px 2px;
+}
+.row small {
+  text-align: right;
+}
+.page a {
+  text-decoration: underline;
+}
+.page > button:not(.row),
+.page details button,
+.sheet > button {
+  color: var(--muted);
+}
+.page > button.primary {
+  color: var(--sheet);
+}
+details {
+  border-top: 1px solid var(--rule);
+  padding: 4px 0;
+}
+summary {
+  padding: 12px 0;
+  cursor: pointer;
+}
+details details {
+  margin-left: 12px;
+  font-size: 13px;
+}
+details p {
+  color: var(--muted);
+}
+.dialog-backdrop {
+  background: #29292455;
+  backdrop-filter: blur(3px);
+}
+.dialog-panel {
+  border-radius: 8px;
+  background: var(--sheet);
+  color: var(--ink);
+}
+.sheet {
+  padding: 22px 24px;
+}
+.sheet header {
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 15px;
+}
+.sheet header button {
+  padding: 0 8px;
+}
+.sheet label,
+.page label {
+  display: block;
+  margin: 14px 0 4px;
+}
+.sheet input:not([type="checkbox"]),
+.page input,
+.sheet select,
+.page select {
+  width: 100%;
+  display: block;
+  margin: 6px 0;
+  min-height: 44px;
+  accent-color: var(--ink);
+}
+input:not([type="checkbox"]):not([type="range"]),
+select {
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 9px;
+  background: var(--sheet);
+  font-size: 16px;
+}
+.sheet .check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.sheet .check input {
+  accent-color: var(--ink);
+  width: 18px;
+  height: 18px;
+}
+.search p:empty,
+.sheet p:empty {
+  display: none;
+}
+.search .row {
+  gap: 10px;
+}
+.seg {
+  gap: 0;
+  justify-content: flex-start;
+  margin: 15px 0;
+}
+.seg button {
+  border: 1px solid var(--rule);
+  padding: 6px 14px;
+}
+.seg button + button {
+  border-left: 0;
+}
+.social {
+  display: block;
+  max-height: 40svh;
+  width: auto;
+  max-width: 100%;
+  margin: auto;
+  border: 1px solid var(--rule);
+}
+.number {
+  display: block;
+  font-size: 36px;
+  letter-spacing: -2px;
+  font-weight: 400;
+  margin: 22px 0;
+}
+.comparison {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+.comparison h2 {
+  margin: 0;
+}
+.comparison small {
+  display: block;
+}
+.comparison strong {
+  font-size: 24px;
+}
+.bars {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  margin: 16px 0;
+}
+.bars button {
+  flex: 1;
+  min-width: 0;
+}
+.bars i {
+  display: block;
+  width: 80%;
+  margin: auto;
+  background: #838577;
+}
+.bars .forecast i {
+  background: repeating-linear-gradient(
+    45deg,
+    #77796b 0 2px,
+    transparent 2px 5px
+  );
+}
+.bars button[aria-pressed="true"] {
+  border-bottom: 2px solid var(--ember);
+}
+@keyframes paper-in {
+  from {
+    opacity: 0.2;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 600px) {
+  .dialog-sheet .dialog-panel {
+    border-radius: 12px 12px 0 0;
+  }
+  .sheet {
+    font-size: 13px;
+  }
+  .page {
+    padding-top: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper-app *,
+  .sheet * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .sheet > *:not(.social) {
+    display: none !important;
+  }
+  .social {
+    max-height: 90vh;
+    max-width: 100%;
+    border: 0;
+  }
+  .sheet {
+    padding: 0;
+  }
+}
+
+.explore-row small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  text-align: left;
+}
+.model-verdict,
+.model-scenario,
+.model-risk {
+  border-top: 1px solid var(--rule);
+  padding: 16px 0;
+}
+.model-verdict h2,
+.model-scenario h2 {
+  margin: 5px 0;
+}
+.model-verdict h2 {
+  font-size: clamp(20px, 5vw, 27px);
+}
+.model-verdict p,
+.model-scenario p {
+  margin: 8px 0;
+}
+.model-risk {
+  margin: 0;
+}
+.model-risk-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+.model-risk-track {
+  background: #e9e7dd;
+  margin-top: 4px;
+}
+.model-risk-track span {
+  display: block;
+  height: 7px;
+  background: var(--muted);
+}
+.model-risk > div:last-child .model-risk-track span {
+  background: var(--ember);
+}

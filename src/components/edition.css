@@ -1,0 +1,316 @@
+.edition .stage {
+  height: 410px;
+  position: relative;
+  perspective: 1100px;
+  display: grid;
+  place-items: center;
+}
+.edition .object-button {
+  position: relative;
+  border: 0;
+  background: none;
+  width: 230px;
+  height: 350px;
+  padding: 0;
+  perspective: 1100px;
+  min-height: 44px;
+}
+.edition .rig {
+  --w: 174px;
+  --d: 64px;
+  --cap: 76px;
+  position: absolute;
+  width: var(--w);
+  height: 282px;
+  left: 20px;
+  top: 45px;
+  transform: rotateX(-12deg) rotateY(-22deg);
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.edition .object-button:hover .rig {
+  transform: rotateX(-10deg) rotateY(-17deg);
+}
+.edition .panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  backface-visibility: visible;
+  border: 1px solid #8d8b7c;
+}
+.edition .body {
+  position: absolute;
+  top: 76px;
+  width: 174px;
+  height: 206px;
+  transform-style: preserve-3d;
+}
+.edition .front {
+  inset: 0;
+  transform: translateZ(32px);
+  background: linear-gradient(100deg, #f2f0e6, #eae7db);
+  padding: 24px 18px;
+  text-align: left;
+}
+.edition .right {
+  width: 64px;
+  height: 206px;
+  left: 142px;
+  transform: rotateY(90deg);
+  background: #d9d6c8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.edition .right span {
+  writing-mode: vertical-rl;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #6c6a5d;
+}
+.edition .back {
+  inset: 0;
+  transform: translateZ(-32px);
+  background: #d9d5c6;
+}
+.edition .left {
+  width: 64px;
+  height: 206px;
+  left: -32px;
+  transform: rotateY(90deg);
+  background: #e0ddcf;
+}
+.edition .floor {
+  width: 174px;
+  height: 64px;
+  top: 174px;
+  transform: rotateX(90deg);
+  background: #d6d1bf;
+}
+.edition .neck {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: -29px;
+  height: 65px;
+  background: #d9d3bf;
+  border: 1px solid #a9a28f;
+  transform: translateZ(23px);
+  border-radius: 3px 3px 0 0;
+}
+.edition .neck:after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 6px;
+  height: 17px;
+  background: #bfb8a2;
+  border-radius: 0 0 16px 16px;
+}
+.edition .city {
+  display: block;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  margin: 25px 0 5px;
+}
+.edition .country {
+  display: block;
+  font-size: 10px;
+  color: #6b685d;
+}
+.edition .pack-rule {
+  display: block;
+  border-top: 1px solid #b0ac9d;
+  width: 32px;
+  margin: 20px 0 12px;
+}
+.edition .pack-note {
+  font-size: 9px;
+  letter-spacing: 0.3px;
+}
+.edition .lid {
+  position: absolute;
+  width: 174px;
+  height: 76px;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100% -32px;
+  transform: rotateX(0deg);
+  transition: transform 1.15s cubic-bezier(0.65, 0, 0.22, 1);
+}
+.edition .lid-front {
+  inset: 0;
+  background: #ece9de;
+  transform: translateZ(32px);
+  padding: 19px 18px;
+  text-align: left;
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+.edition .lid-top {
+  width: 174px;
+  height: 64px;
+  top: -32px;
+  transform: rotateX(90deg);
+  background: #f4f1e7;
+}
+.edition .lid-right {
+  width: 64px;
+  height: 76px;
+  left: 142px;
+  transform: rotateY(90deg);
+  background: #d9d5c7;
+}
+.edition .lid-left {
+  width: 64px;
+  height: 76px;
+  left: -32px;
+  transform: rotateY(90deg);
+  background: #e0dccf;
+}
+.edition .lid-back {
+  inset: 0;
+  transform: translateZ(-32px);
+  background: #d9d3c1;
+}
+.edition .lid-inside {
+  width: 174px;
+  height: 64px;
+  top: 44px;
+  transform: rotateX(90deg);
+  background: #d1cbb6;
+  box-shadow: inset 0 0 0 5px #e3ddca;
+}
+.edition .sticks {
+  position: absolute;
+  top: 2px;
+  left: 17px;
+  width: 140px;
+  height: 160px;
+  transform-style: preserve-3d;
+}
+.edition .cig {
+  position: absolute;
+  width: 17px;
+  height: 158px;
+  top: 0;
+  left: var(--x);
+  transform: translate3d(0, 40px, var(--z));
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--delay);
+  background: linear-gradient(
+    90deg,
+    #c8c2b3,
+    #faf8ef 40%,
+    #ded8c9 80%,
+    #b2aa98
+  );
+  border: 1px solid #9c9584;
+  border-radius: 7px 7px 0 0;
+}
+.edition .cig:before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -1px;
+  width: 17px;
+  height: 8px;
+  border: 1px solid #9c9584;
+  border-radius: 50%;
+  background: #bd9d72;
+}
+.edition .cig:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(90deg, #b29466, #d7ba87, #a48a60);
+}
+.edition .lit:before {
+  background: radial-gradient(ellipse, #e4aa72, #ad4b2c 60%, #756858);
+  border-color: #766653;
+}
+.edition .shadow {
+  position: absolute;
+  width: 190px;
+  height: 28px;
+  bottom: 20px;
+  left: 18px;
+  background: #534f3d27;
+  border-radius: 50%;
+  filter: blur(11px);
+  transform: rotate(-5deg);
+  transition: width 1s;
+}
+.edition.open .lid {
+  transform: rotateX(113deg);
+}
+.edition.open .cig {
+  transform: translate3d(0, var(--rise), var(--z));
+}
+.edition .smoke {
+  position: absolute;
+  top: -11px;
+  left: 4px;
+  width: 10px;
+  height: 10px;
+  background: #7a77654a;
+  filter: blur(4px);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.edition.open .smoke {
+  animation: airnt-smoke 4s 1.3s 2;
+}
+@keyframes airnt-smoke {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  20% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, -85px) scale(2.6);
+  }
+}
+
+.edition .city {
+  overflow-wrap: anywhere;
+  font-size: clamp(16px, var(--city-size), 24px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .edition * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.edition .body,
+.edition .lid {
+  left: 0;
+}
+.edition .lid {
+  top: 0;
+}
+.edition .object-button:disabled {
+  opacity: 1;
+}
+.edition .front {
+  padding: 17px 14px;
+}
+.edition .city {
+  margin: 13px 0 5px;
+  line-height: 1.14;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.edition .pack-rule {
+  margin: 10px 0 5px;
+}

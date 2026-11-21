@@ -4,8 +4,8 @@
   "description": "How many cigarettes is the air you're breathing? Live AQI to cigarettes per day, anywhere on Earth.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B0A09",
-  "theme_color": "#0B0A09",
+  "background_color": "#FAFAF7",
+  "theme_color": "#FAFAF7",
   "categories": ["health", "weather", "lifestyle"],
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },

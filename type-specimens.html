@@ -1,0 +1,75 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap">
+<style>
+  #airnt-type-review { width:100%; }
+  #airnt-type-review .specimen-stage { padding:24px 12px; min-height:880px; box-sizing:border-box; }
+  #airnt-type-review .phone { --spec-paper:#ffffff; --spec-ink:#252525; --spec-muted:#686868; --spec-line:#dedede; max-width:390px; margin:0 auto; background:var(--spec-paper); color:var(--spec-ink); border-radius:22px; box-shadow:0 12px 40px #00000012; padding:26px 26px 24px; box-sizing:border-box; font-family:var(--spec-body); font-size:16px; line-height:1.5; }
+  #airnt-type-review .friendly { --spec-display:'DM Sans',sans-serif; --spec-body:'DM Sans',sans-serif; }
+  #airnt-type-review .geometric { --spec-display:'Space Grotesk',sans-serif; --spec-body:'Space Grotesk',sans-serif; }
+  #airnt-type-review .expressive { --spec-display:'Fraunces',serif; --spec-body:'DM Sans',sans-serif; }
+  #airnt-type-review .phone header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:36px; }
+  #airnt-type-review .wordmark { font-family:var(--spec-display); font-size:32px; font-weight:600; letter-spacing:-1.2px; line-height:1.2; }
+  #airnt-type-review .sample-label { font-family:'DM Sans',sans-serif; color:var(--spec-muted); font-size:12px; }
+  #airnt-type-review .phone h1 { font-family:var(--spec-display); font-size:36px; line-height:1.12; letter-spacing:-1px; font-weight:500; margin:0 0 22px; min-height:122px; }
+  #airnt-type-review .city { font-size:16px; font-weight:500; margin:0 0 10px; }
+  #airnt-type-review .quantity { font-family:var(--spec-display); font-size:68px; letter-spacing:-2px; font-weight:500; line-height:1.05; font-variant-numeric:lining-nums; }
+  #airnt-type-review .unit { margin:4px 0 20px; font-size:16px; }
+  #airnt-type-review .explain { font-size:16px; line-height:1.55; color:var(--spec-muted); min-height:76px; margin:0 0 22px; }
+  #airnt-type-review .field-label { display:block; font-size:13px; font-weight:500; margin-bottom:7px; }
+  #airnt-type-review .sample-field { border:1px solid var(--spec-line); border-radius:10px; padding:13px 14px; font-size:16px; margin-bottom:14px; }
+  #airnt-type-review .sample-button { background:var(--spec-ink); color:var(--spec-paper); border-radius:10px; padding:14px 12px; text-align:center; font-size:16px; font-weight:500; margin-bottom:14px; }
+  #airnt-type-review .sample-link { display:block; text-align:center; text-decoration:underline; text-underline-offset:4px; font-size:14px; padding:8px 0 14px; }
+  #airnt-type-review .stress { border-top:1px solid var(--spec-line); padding-top:16px; margin-top:6px; }
+  #airnt-type-review .stress p { margin:0 0 6px; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
+  #airnt-type-review .stress .sample-label { margin-bottom:8px; }
+  #airnt-type-review .family-name { font-family:'DM Sans',sans-serif; font-size:13px; text-align:center; color:var(--spec-muted); margin:22px 0 0; }
+  @media(max-width:380px) { #airnt-type-review .phone { padding:24px 20px; } #airnt-type-review .specimen-stage {padding:18px 6px;min-height:920px;} }
+</style>
+<div id="airnt-type-review">
+  <div class="viz-carousel viz-dotted-background" aria-label="airn’t mobile typography specimens">
+    <section data-variant="Friendly" aria-label="Friendly typography: DM Sans">
+      <div class="specimen-stage">
+        <article class="phone friendly" aria-label="DM Sans mobile specimen">
+          <header><span class="wordmark">airn’t</span><span class="sample-label">Type specimen</span></header>
+          <h1>Your air, measured in cigarettes.</h1>
+          <p class="city">Kolkata, India</p>
+          <div class="quantity">2.4</div><p class="unit">cigarettes per day</p>
+          <p class="explain">Based on your city’s PM2.5 and the exposure settings you choose.</p>
+          <span class="field-label">Your city</span><div class="sample-field">Kolkata, India</div>
+          <div class="sample-button">Check my air</div><span class="sample-link">Why this number?</span>
+          <div class="stress"><p class="sample-label">Reading &amp; numerals</p><p>Thiruvananthapuram, India</p><p>PM2.5 · 22 µg/m³ · 0.1 / 2.4 / 19.9</p><p>Illustrative data for typography review.</p></div>
+          <p class="family-name">DM Sans throughout · weights 400 / 500 / 600</p>
+        </article>
+      </div>
+    </section>
+    <section data-variant="Geometric" aria-label="Geometric typography: Space Grotesk" hidden>
+      <div class="specimen-stage">
+        <article class="phone geometric" aria-label="Space Grotesk mobile specimen">
+          <header><span class="wordmark">airn’t</span><span class="sample-label">Type specimen</span></header>
+          <h1>Your air, measured in cigarettes.</h1>
+          <p class="city">Kolkata, India</p>
+          <div class="quantity">2.4</div><p class="unit">cigarettes per day</p>
+          <p class="explain">Based on your city’s PM2.5 and the exposure settings you choose.</p>
+          <span class="field-label">Your city</span><div class="sample-field">Kolkata, India</div>
+          <div class="sample-button">Check my air</div><span class="sample-link">Why this number?</span>
+          <div class="stress"><p class="sample-label">Reading &amp; numerals</p><p>Thiruvananthapuram, India</p><p>PM2.5 · 22 µg/m³ · 0.1 / 2.4 / 19.9</p><p>Illustrative data for typography review.</p></div>
+          <p class="family-name">Space Grotesk throughout · weights 400 / 500 / 600</p>
+        </article>
+      </div>
+    </section>
+    <section data-variant="Expressive" aria-label="Expressive typography: Fraunces and DM Sans" hidden>
+      <div class="specimen-stage">
+        <article class="phone expressive" aria-label="Fraunces and DM Sans mobile specimen">
+          <header><span class="wordmark">airn’t</span><span class="sample-label">Type specimen</span></header>
+          <h1>Your air, measured in cigarettes.</h1>
+          <p class="city">Kolkata, India</p>
+          <div class="quantity">2.4</div><p class="unit">cigarettes per day</p>
+          <p class="explain">Based on your city’s PM2.5 and the exposure settings you choose.</p>
+          <span class="field-label">Your city</span><div class="sample-field">Kolkata, India</div>
+          <div class="sample-button">Check my air</div><span class="sample-link">Why this number?</span>
+          <div class="stress"><p class="sample-label">Reading &amp; numerals</p><p>Thiruvananthapuram, India</p><p>PM2.5 · 22 µg/m³ · 0.1 / 2.4 / 19.9</p><p>Illustrative data for typography review.</p></div>
+          <p class="family-name">Fraunces display + DM Sans body · weights 400 / 500 / 600</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>

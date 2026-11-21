@@ -56,19 +56,18 @@ export const AnimatedCigarettePack: React.FC<AnimatedCigarettePackProps> = ({
       const raisedSticks = root.current?.querySelectorAll('.carton-cigarette[data-active="true"] .carton-cylinder');
       timeline
         // Keep the whole interior (including an already-pulled +1) behind
-        // the closed cap until its lower edge has swung above the hinge.
+        // the closed cap until the lid has cleared the pack opening.
         .set('.carton-lid-mount', { zIndex: 6 }, 0)
         .set('.carton-neck', { opacity: 0 }, 0)
         .set('.carton-neck', { opacity: 1 }, .57)
         .set('.carton-tray', { opacity: 0, pointerEvents: 'none' }, 0)
-        .fromTo('.carton-lid', { rotationX: 0 },
-          { rotationX: 166, duration: .70, ease: 'power2.inOut' }, .20)
+        .fromTo('.carton-lid', { '--lid-angle': '0deg' },
+          { '--lid-angle': '116deg', duration: .56, ease: 'power2.inOut' }, .14)
         .set('.carton-lid-mount', { zIndex: 1 }, .57)
         .fromTo('.carton-tray', { y: 42 }, {
           y: 0, opacity: 1, duration: .34, ease: 'power2.out',
         }, .57)
-        .set('.carton-tray', { pointerEvents: 'auto' }, .91)
-        .to('.carton-lid', { rotationX: 160, duration: .18 }, .90);
+        .set('.carton-tray', { pointerEvents: 'auto' }, .91);
       if (raisedSticks?.length) timeline
         .fromTo(raisedSticks,
           { y: 64, opacity: 0 },
@@ -139,7 +138,7 @@ export const AnimatedCigarettePack: React.FC<AnimatedCigarettePackProps> = ({
       {row.map(slot => (
         <div className="carton-slot" key={slot.number}>
           <div className="pack-stick carton-cigarette" data-active={slot.fraction > 0}
-            data-offset={slot.fraction > 0 ? 28 * (1 - slot.fraction) : 72}>
+            data-offset={slot.fraction > 0 ? 32 + 28 * (1 - slot.fraction) : 100}>
             <div className="carton-cylinder">
               <span className={`cigarette-end ${slot.fraction > 0 ? 'cigarette-lit' : ''}`} />
               <span className="cigarette-paper" />
@@ -160,14 +159,15 @@ export const AnimatedCigarettePack: React.FC<AnimatedCigarettePackProps> = ({
         <div className="carton-ground" aria-hidden="true" />
         <div className="carton-arrival">
           <div ref={rig} className="carton-rig">
+            <div className="carton-cavity" aria-hidden="true" />
             <div className="carton-lid-mount" aria-hidden="true">
               <div className="carton-lid">
                 <div className="carton-lid-outer" />
                 <div className="carton-lid-side" />
+                <div className="carton-lid-top" />
                 <div className="carton-lid-inner"><span translate="no">airn’t</span></div>
               </div>
             </div>
-            <div className="carton-cavity" aria-hidden="true" />
             <div className="carton-tray">
               {renderRow(slots.slice(10), true)}
               {renderRow(slots.slice(0, 10))}

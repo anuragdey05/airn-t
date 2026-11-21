@@ -362,10 +362,10 @@ export const ACADEMIC_CITATIONS: AcademicCitation[] = [
   },
   {
     id: 'kahneman-tversky-1979',
-    shortTitle: 'Prospect Theory: An Analysis of Decision under Risk & Weber-Fechner Law',
+    shortTitle: 'Prospect Theory: An Analysis of Decision under Risk',
     authors: 'Daniel Kahneman & Amos Tversky',
     year: 1979,
-    journal: 'Econometrica (Vol. 47, No. 2, pp. 263–291)',
+    journal: 'Econometrica (Vol. 47, No. 2, pp. 263–292)',
     formulaSummary: 'Relative Jump = ΔC / C_env = +1 / C_env (Reference-Dependent Salience)',
     applicationInApp:
       'Measures how noticeable +1 active cigarette is relative to your existing 24-hour ambient intake C_env (e.g., +12.5% when breathing 8 passive cigarettes vs. +500% in clean alpine air).',
@@ -373,13 +373,13 @@ export const ACADEMIC_CITATIONS: AcademicCitation[] = [
   },
   {
     id: 'becker-murphy-1988',
-    shortTitle: 'A Theory of Rational Addiction & Competing Mortality Risks (Illustrative Index)',
-    authors: 'Gary S. Becker & Kevin M. Murphy (1988); W. H. Dow, T. J. Philipson & X. Sala-i-Martin (1999)',
+    shortTitle: 'A Theory of Rational Addiction',
+    authors: 'Gary S. Becker & Kevin M. Murphy',
     year: 1988,
-    journal: 'Journal of Political Economy (Vol. 96, No. 4 / Vol. 107, No. 6)',
+    journal: 'Journal of Political Economy (Vol. 96, No. 4)',
     formulaSummary: 'Illustrative Index: P = 1 / (1 + exp(−3.1 · (Craving − 0.68 · Deterrence + 0.08)))',
     applicationInApp:
-      'Inspired by rational-addiction and competing-risk theory, we combine your craving slider with the Pope slope discount and Weber relative jump into an illustrative 1–99% satirical temptation index (not a clinical or empirical parameter from the paper).',
+      'Inspired by rational-addiction theory, we combine your craving slider with the Pope slope discount and Weber relative jump into an illustrative 1–99% satirical temptation index (not a clinical or empirical parameter from the paper).',
     doiOrUrl: 'https://doi.org/10.1086/261558',
   },
 ];

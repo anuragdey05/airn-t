@@ -28,7 +28,7 @@ export interface CityAirQualityData {
   no2: number; // µg/m³
   o3: number; // µg/m³
   usAqi: number; // 24-hour US EPA AQI
-  source: 'Hybrid (WAQI Ground Station + Open-Meteo CAMS)' | 'Open-Meteo CAMS Global' | 'Manual Simulator';
+  source: 'Reference estimate' | 'Hybrid (WAQI Ground Station + Open-Meteo CAMS)' | 'Open-Meteo CAMS Global' | 'Manual Simulator';
   stationName?: string;
   updatedAt: string;
   fetchedAtMs?: number;
@@ -381,9 +381,9 @@ export async function fetchAirQualityForCoords(params: {
   let no2 = 18.0;
   let o3 = 42.0;
   let usAqi = pm25ToUsAqi(fallbackPm25);
-  let source: CityAirQualityData['source'] = 'Open-Meteo CAMS Global';
+  let source: CityAirQualityData['source'] = 'Reference estimate';
   let stationName: string | undefined;
-  let dailyTimeline: DailyExposurePoint[] = buildFallbackTimeline(fallbackPm25);
+  let dailyTimeline: DailyExposurePoint[] = [];
 
   try {
     const openMeteoUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${latitude.toFixed(
@@ -403,9 +403,11 @@ export async function fetchAirQualityForCoords(params: {
         if (typeof data.current.pm2_5 === 'number') {
           currentPm25 = Number(data.current.pm2_5.toFixed(1));
           pm25 = currentPm25;
+          source = 'Open-Meteo CAMS Global';
         } else if (typeof data.current.us_aqi === 'number') {
           currentPm25 = usAqiToPm25(data.current.us_aqi);
           pm25 = currentPm25;
+          source = 'Open-Meteo CAMS Global';
         }
         pm10 =
           typeof data.current.pm10 === 'number'
@@ -434,6 +436,7 @@ export async function fetchAirQualityForCoords(params: {
         const trailing24Mean = computeTrailing24hMeanPm25(times, pms, currentHourIso);
         if (trailing24Mean !== null) {
           pm25 = trailing24Mean;
+          source = 'Open-Meteo CAMS Global';
           usAqi = pm25ToUsAqi(trailing24Mean);
         }
 
@@ -633,48 +636,14 @@ export async function detectUserLocation(waqiToken?: string): Promise<CityAirQua
     });
   }
 
-  // 2. Fallback to IP Geolocation (geojs.io)
-  try {
-    const ipRes = await fetch('https://get.geojs.io/v1/ip/geo.json');
-    if (ipRes.ok) {
-      const ipData = await ipRes.json();
-      const lat = parseFloat(ipData.latitude);
-      const lon = parseFloat(ipData.longitude);
-      if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
-        return fetchAirQualityForCoords({
-          city: ipData.city || 'Detected City',
-          region: ipData.region || '',
-          country: ipData.country || '',
-          countryCode: ipData.country_code || '',
-          latitude: lat,
-          longitude: lon,
-          waqiToken,
-        });
-      }
-    }
-  } catch {
-    // ignore IP geo failure
-  }
-
-  // 3. Final fallback if both GPS and IP are blocked
-  const fallbackSeed = GLOBAL_BENCHMARK_CITIES[0];
-  return fetchAirQualityForCoords({
-    city: fallbackSeed.city,
-    region: fallbackSeed.region,
-    country: fallbackSeed.country,
-    countryCode: fallbackSeed.countryCode,
-    latitude: fallbackSeed.latitude,
-    longitude: fallbackSeed.longitude,
-    fallbackPm25: fallbackSeed.fallbackPm25,
-    waqiToken,
-  });
+  throw new Error('Location is unavailable. Choose a city to open your edition.');
 }
 
 /**
  * Fetches 24-hour mean PM2.5 and US AQI for all 12 benchmark cities in a single batched Open-Meteo request.
  */
 export async function fetchGlobalBenchmarksLive(): Promise<
-  Array<BenchmarkCitySeed & { livePm25: number; liveUsAqi: number }>
+  Array<BenchmarkCitySeed & { livePm25: number; liveUsAqi: number; isReference: boolean }>
 > {
   try {
     const lats = GLOBAL_BENCHMARK_CITIES.map((c) => c.latitude.toFixed(4)).join(',');
@@ -692,6 +661,7 @@ export async function fetchGlobalBenchmarksLive(): Promise<
       const { currentHourIso } = getLocalIsoDateAndHour(utcOffset);
 
       let livePm25 = seed.fallbackPm25;
+      let isReference = true;
       if (item?.hourly?.time && item?.hourly?.pm2_5) {
         const mean24 = computeTrailing24hMeanPm25(
           item.hourly.time,
@@ -700,8 +670,10 @@ export async function fetchGlobalBenchmarksLive(): Promise<
         );
         if (mean24 !== null) {
           livePm25 = mean24;
+          isReference = false;
         }
       } else if (typeof item?.current?.pm2_5 === 'number') {
+        isReference = false;
         livePm25 = Number(item.current.pm2_5.toFixed(1));
       }
 
@@ -710,12 +682,14 @@ export async function fetchGlobalBenchmarksLive(): Promise<
         ...seed,
         livePm25,
         liveUsAqi,
+        isReference,
       };
     });
   } catch {
     return GLOBAL_BENCHMARK_CITIES.map((seed) => ({
       ...seed,
       livePm25: seed.fallbackPm25,
+      isReference: true,
       liveUsAqi: pm25ToUsAqi(seed.fallbackPm25),
     }));
   }

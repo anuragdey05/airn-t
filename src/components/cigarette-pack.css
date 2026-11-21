@@ -5,7 +5,7 @@
 }
 
 /* A folded paperboard object. Transforms belong to GSAP; textures remain CSS. */
-.physical-pack { padding: 0 24px 0 4px; isolation: isolate; }
+.physical-pack { padding: 0 60px 0 4px; isolation: isolate; }
 .physical-pack .carton-stage { position: relative; width: min(100%, 332px); height: auto; padding-top: 130px; margin: 0 auto; perspective: 1100px; }
 .carton-arrival { position: relative; }
 .carton-rig {
@@ -13,7 +13,10 @@
   isolation: isolate;
   --cap-height: 68px;
   --side-width: 24px;
-  --side-skew: -18deg;
+  --depth: 64px;
+  --side-skew: -26.87deg;
+  /* Project 64px of depth 24px right and 12px up, matching the body side. */
+  --depth-projection: matrix3d(1,0,0,0, 0,1,0,0, -.375,.19,1,0, 0,0,0,1);
 }
 .carton-ground { position: absolute; bottom: -15px; left: 5%; width: 100%; height: 34px; background: #000b; border-radius: 50%; filter: blur(12px); transform: skewX(-12deg); }
 .carton-lid-mount {
@@ -21,45 +24,69 @@
   z-index: 1;
   inset: auto 0 100%;
   height: var(--cap-height);
-  perspective: 1000px;
-  perspective-origin: center top;
+  transform: var(--depth-projection);
+  transform-style: preserve-3d;
+  pointer-events: none;
 }
 .carton-lid {
   position: absolute;
   inset: 0;
-  transform-origin: center top;
-  transform: rotateX(160deg);
+  /* The lower rear edge shares the back edge of the pack opening. */
+  transform-origin: center bottom calc(-1 * var(--depth));
+  transform: rotateX(var(--lid-angle, 116deg));
   transform-style: preserve-3d;
 }
-.carton-lid-outer, .carton-lid-inner {
+.carton-lid-outer, .carton-lid-inner, .carton-lid-top, .carton-lid-side {
   position: absolute;
-  inset: 0;
   border: 1px solid #635944;
   backface-visibility: hidden;
+  box-sizing: border-box;
 }
 .carton-lid-outer {
+  inset: 0;
   background: linear-gradient(105deg, #32342b, #181b17 55%, #10130f);
-  border-top: 2px solid #a4946a;
+  border-bottom-color: #a4946a;
+}
+.carton-lid-top, .carton-lid-inner {
+  left: 0;
+  width: 100%;
+  height: var(--depth);
+  transform-origin: center top;
+}
+.carton-lid-top {
+  top: 0;
+  transform: translateZ(calc(-1 * var(--depth))) rotateX(90deg);
+  background: linear-gradient(105deg, #3e4035, #20251c);
 }
 .carton-lid-inner {
-  transform: rotateX(180deg);
+  top: 100%;
+  transform: rotateX(-90deg);
   display: grid;
   place-items: center;
   background: linear-gradient(102deg, #b6a98d, #ded3b6 46%, #ab9d80);
-  box-shadow: inset 0 0 0 4px #b5a78c;
+  box-shadow: inset 0 0 0 2px #b5a78c;
   color: #776b54;
 }
 .carton-lid-inner > span { font: 24px Ultra, Georgia, serif; transform: scaleX(.82); }
 .carton-lid-side {
-  position: absolute;
-  inset: 0 auto 0 calc(100% - 1px);
-  width: var(--side-width);
+  inset: 0 auto 0 100%;
+  width: var(--depth);
   transform-origin: left;
-  transform: skewY(var(--side-skew));
+  transform: rotateY(90deg);
   background: linear-gradient(90deg, #383a2f, #10150e);
-  border: 1px solid #534c36;
 }
-.carton-cavity { position: absolute; bottom: 100%; left: 0; right: 0; height: var(--cap-height); background: linear-gradient(90deg, #544b3e, #0b0a08 12%, #14120e 85%, #83745d); border: 1px solid #72654f; }
+.carton-cavity {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--depth);
+  transform-origin: center top;
+  transform: var(--depth-projection) rotateX(-90deg);
+  background: linear-gradient(100deg, #aaa089, #4c4433 12%, #222017 76%, #80715a);
+  border: 1px solid #72654f;
+}
 .carton-tray { position: absolute; z-index: 3; top: -106px; left: 8px; right: 8px; height: 135px; }
 .carton-row { position: absolute; display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 5px; width: 100%; height: 126px; clip-path: inset(-108px -5px 0); }
 .carton-row-back { left: 4px; top: -7px; width: calc(100% - 8px); filter: brightness(.65); }
@@ -73,22 +100,10 @@
 .cigarette-paper::after { content:''; position:absolute; top:0; bottom:0; right:18%; width:1px; background:#c6c0ae70; }
 .cigarette-cork { display:block; height:32px; flex-shrink:0; border-top:2px solid #d8bb74; background-image: radial-gradient(ellipse at 25% 30%,#8b522e99 0 1px,transparent 1.5px),radial-gradient(ellipse at 65% 65%,#f8d69a99 0 1px,transparent 1.7px),linear-gradient(90deg,#996238,#d8a66c 24%,#e3b67d 48%,#bc884f 80%,#81502c); background-size:7px 9px,11px 7px,100% 100%; }
 .carton-fraction { position:absolute; top:-20px; left:50%; transform:translateX(-50%); background:#d5b773; color:#1c1710; font: bold 10px var(--font-mono); padding:2px 4px; border-radius:2px; }
-.carton-foil { position:absolute; z-index:4; bottom:-3px; left:-5px; right:-5px; height:55px; clip-path:polygon(0 6%,12% 12%,16% 0,25% 9%,30% 4%,42% 20%,50% 29%,61% 14%,68% 20%,80% 4%,90% 12%,100% 5%,100% 100%,0 100%); background:linear-gradient(115deg,#5a5b57 0%,#b7bab3 9%,#777d78 12%,#d9dcd3 19%,#92978d 29%,#e6e8dd 33%,#747c73 47%,#b8beb2 49%,#e0e3d7 60%,#676e65 74%,#c4c8be 79%,#777e73 92%,#d9ddd2); box-shadow:inset 0 -12px 18px #0007; }
+.carton-foil { position:absolute; z-index:4; bottom:-3px; left:-5px; right:-5px; height:43px; clip-path:polygon(0 6%,12% 12%,16% 0,25% 9%,30% 4%,42% 20%,50% 29%,61% 14%,68% 20%,80% 4%,90% 12%,100% 5%,100% 100%,0 100%); background:linear-gradient(115deg,#5a5b57 0%,#b7bab3 9%,#777d78 12%,#d9dcd3 19%,#92978d 29%,#e6e8dd 33%,#747c73 47%,#b8beb2 49%,#e0e3d7 60%,#676e65 74%,#c4c8be 79%,#777e73 92%,#d9ddd2); box-shadow:inset 0 -12px 18px #0007; }
 .carton-face { position:relative; z-index:5; padding:25px 20px 15px; border:1px solid #635944; border-radius:2px 2px 5px 3px; background:radial-gradient(ellipse at 15% 0%,#3d3a31aa,transparent 65%),linear-gradient(105deg,#24251f,#181b17 55%,#10130f); box-shadow:inset 2px 0 1px #ffffff10,inset -2px 0 2px #0009,0 18px 28px #0006; }
-.carton-neck { position:absolute; top:-17px; left:23%; right:23%; height:21px; border:1px solid #a49675; border-top:0; background:linear-gradient(#cec3a5,#958767); clip-path:polygon(0 0,12% 100%,88% 100%,100% 0); }
+.carton-neck { position:absolute; top:-7px; left:23%; right:23%; height:11px; border:1px solid #a49675; border-top:0; background:linear-gradient(#cec3a5,#958767); clip-path:polygon(0 0,12% 100%,88% 100%,100% 0); }
 .carton-side { position:absolute; z-index:0; top:0; bottom:1px; left:calc(100% - 1px); width:var(--side-width); transform-origin:left; transform:skewY(var(--side-skew)); background:linear-gradient(90deg,#383a2f,#1c2118 72%,#10150e); border:1px solid #534c36; border-left:0; display:flex; flex-direction:column; align-items:center; padding:24px 0 16px; color:#b9a879; }
-/* The fixed side wall continues behind the cap up to its hinge. The rotating
-   side flap covers this inner board while the pack is closed. */
-.carton-side::before {
-  content: '';
-  position: absolute;
-  bottom: 100%;
-  left: 0;
-  right: -1px;
-  height: calc(var(--cap-height) + 1px);
-  border: 1px solid #72654f;
-  background: linear-gradient(90deg, #776b54, #514938 35%, #383427);
-}
 .carton-side > span { writing-mode:vertical-rl; font:9px var(--font-mono); letter-spacing:.15em; }
 .carton-side small { writing-mode:vertical-rl; font:7px var(--font-mono); margin-top:auto; }
 .carton-barcode { width:13px; height:55px; margin:20px 0 10px; background:repeating-linear-gradient(0deg,#b4ac8a 0 1px,transparent 1px 3px,#b4ac8a 3px 5px,transparent 5px 6px); }
