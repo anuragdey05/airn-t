@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
     <!-- Primary SEO -->
-    <title>airn’t — How Many Cigarettes Is Your Air? Live AQI to Cigarettes Calculator</title>
-    <meta name="description" content="airn’t converts the live air quality (AQI / PM2.5) where you are into the number of cigarettes you’re passively smoking today, using the Berkeley Earth rule: 22 µg/m³ of PM2.5 ≈ 1 cigarette per day. Check any city worldwide." />
+    <title>AQI to Cigarettes Calculator: How Many Is Your Air? · airn’t</title>
+    <meta name="description" content="Turn your live AQI / PM2.5 into cigarettes smoked per day. Berkeley Earth rule: 22 µg/m³ PM2.5 ≈ 1 cigarette. Free, for any city worldwide." />
     <meta name="keywords" content="AQI to cigarettes, PM2.5 cigarette equivalent, how many cigarettes is air pollution, air quality cigarettes calculator, Berkeley Earth 22 µg/m³, Delhi AQI cigarettes, air pollution calculator" />
     <meta name="author" content="airn’t" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -40,6 +40,7 @@
     <meta name="twitter:title" content="airn’t — How many cigarettes is your air?" />
     <meta name="twitter:description" content="Live AQI → cigarettes per day, anywhere on Earth." />
     <meta name="twitter:image" content="https://airn-t.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="airn’t logo — serif wordmark above a lit cigarette with rising smoke" />
 
     <!-- Structured data (SEO + GEO / AI answer engines) -->
     <script type="application/ld+json">
@@ -47,8 +48,16 @@
       "@context": "https://schema.org",
       "@graph": [
         {
+          "@type": "WebSite",
+          "@id": "https://airn-t.vercel.app/#website",
+          "name": "airn't",
+          "url": "https://airn-t.vercel.app/",
+          "inLanguage": "en"
+        },
+        {
           "@type": "WebApplication",
           "@id": "https://airn-t.vercel.app/#app",
+          "isPartOf": { "@id": "https://airn-t.vercel.app/#website" },
           "name": "airn't",
           "url": "https://airn-t.vercel.app/",
           "image": "https://airn-t.vercel.app/og-image.png",
@@ -74,6 +83,8 @@
         },
         {
           "@type": "FAQPage",
+          "@id": "https://airn-t.vercel.app/#faq",
+          "isPartOf": { "@id": "https://airn-t.vercel.app/#website" },
           "mainEntity": [
             {
               "@type": "Question",
@@ -140,6 +151,19 @@
           <li>7-day history, 3-day forecast, and yearly pack equivalents</li>
           <li>A satirical “should you light up?” verdict based on Pope et al. (2009) and Becker &amp; Murphy (1988)</li>
         </ul>
+        <h2 style="font-size:22px">FAQ</h2>
+        <h3>How many cigarettes is breathing polluted air equal to?</h3>
+        <p>According to Berkeley Earth (Muller &amp; Muller, 2015), breathing air with a 24-hour average PM2.5 concentration of 22 µg/m³ carries roughly the same mortality risk as smoking 1 cigarette per day. So cigarettes per day ≈ PM2.5 ÷ 22.</p>
+        <h3>How many cigarettes a day is AQI 150?</h3>
+        <p>A US AQI of 150 corresponds to about 55 µg/m³ of PM2.5, which is roughly 2.5 cigarettes per day if you are exposed all day.</p>
+        <h3>How many cigarettes a day is AQI 300?</h3>
+        <p>A US AQI of 300 corresponds to about 250 µg/m³ of PM2.5, roughly 11 cigarettes per day with full-day outdoor exposure.</p>
+        <h3>Does airn't account for time spent indoors?</h3>
+        <p>Yes. airn't adjusts the raw figure for hours spent outdoors, breathing rate from activity level, and indoor infiltration (about 55% normally, 15% with a HEPA air purifier).</p>
+        <h3>Where does airn't get its air quality data?</h3>
+        <p>Live PM2.5 and US AQI come from the Open-Meteo Air Quality API (Copernicus CAMS) with global coverage, optionally fused with WAQI (aqicn.org) ground-station readings.</p>
+        <h3>Is the 'should you smoke' verdict medical advice?</h3>
+        <p>No. It is a satirical behavioural-economics illustration based on the concave dose-response curve in Pope et al. (2009). Smoking is harmful at any air quality level.</p>
         <noscript><p>Enable JavaScript to see live air quality for your location.</p></noscript>
       </main>
     </div>

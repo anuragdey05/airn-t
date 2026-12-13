@@ -25,7 +25,7 @@
 - Live AQI → cigarettes for your location or any city worldwide
 - City-vs-city comparison and a global leaderboard (Delhi, Lahore, Beijing, Cairo, Jakarta, Mexico City, Los Angeles, New York, London, Tokyo, Zurich, Reykjavik)
 - 7-day history, 3-day forecast, and yearly pack / street-value equivalents
-- Shareable "warning label" receipt
+- Shareable city-edition image of your daily cigarette equivalent
 
 ## Links
 
