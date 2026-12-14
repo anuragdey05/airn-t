@@ -18,6 +18,15 @@
         ],
         "createdAt": "2026-12-13T19:34:15.884Z",
         "reason": "Approved airn't paper-and-charcoal direction recorded in design/decisions.md (2026-11-19); matches --sheet #fafaf7 in src/paper.css"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "faq/index.html"
+        ],
+        "createdAt": "2026-12-14T14:38:04.908Z",
+        "reason": "False positive: styles come from src/paper.css, which the static scan of this HTML does not see; rendered sizes are h1 25px, h2 18px, body 14px (1.79x and 1.29x steps), measured in the browser 2026-12-14"
       }
     ]
   }
