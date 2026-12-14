@@ -495,3 +495,63 @@ select {
 .model-risk > div:last-child .model-risk-track span {
   background: var(--ember);
 }
+
+/* Welcome-screen search content (design/seo-content.md): reuses the .page and details patterns. */
+.about {
+  max-width: 520px;
+  margin: clamp(20px, 6vh, 48px) auto 0;
+  padding-top: 8px;
+}
+.about h2 {
+  font-size: 18px;
+  letter-spacing: -0.6px;
+  margin: 16px 0;
+}
+.about > p,
+.about small {
+  color: var(--muted);
+}
+.about > p {
+  margin: 14px 0;
+}
+.about strong {
+  font-weight: 400;
+  color: var(--ink);
+}
+.about details:last-of-type {
+  border-bottom: 1px solid var(--rule);
+}
+.about summary h3 {
+  display: inline;
+  font-size: 14px;
+  font-weight: 400;
+  margin: 0;
+}
+.about details p {
+  margin: 4px 0 14px;
+}
+.about table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 4px 0 14px;
+}
+.about th,
+.about td {
+  text-align: right;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.about th {
+  font-weight: 400;
+  color: var(--muted);
+}
+.about th:first-child,
+.about td:first-child {
+  text-align: left;
+}
+.about small {
+  display: block;
+  font-size: 12px;
+  margin: 18px 0 0;
+}

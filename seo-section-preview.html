@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Proposal · How it works / FAQ section · airn’t</title>
+<style>
+/* Tokens and patterns copied from src/paper.css: nothing new is introduced. */
+@font-face{font-family:"Space Mono";src:url("/fonts/SpaceMono-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Space Mono";src:url("/fonts/SpaceMono-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{--ink:#292924;--muted:#66665b;--rule:#d4d2c6;--sheet:#fafaf7;--ember:#a14d35;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#ecebe4;color:var(--ink);font:400 14px/1.65 "Space Mono",monospace}
+.board{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:flex-start;padding:28px 16px 60px}
+.note{max-width:340px;font-size:12px;color:var(--muted)}
+.note h1{font-size:16px;font-weight:400;color:var(--ink);letter-spacing:-.5px;margin:0 0 10px}
+.note li{margin:0 0 8px}
+.tag{display:inline-block;border:1px solid var(--ember);color:var(--ember);font-size:12px;padding:2px 8px;border-radius:3px;margin-bottom:12px}
+.phone{width:390px;max-width:100%;height:844px;overflow-y:auto;background:var(--sheet);border-radius:28px;box-shadow:0 12px 44px #00000014;position:relative}
+.phone-label{font-size:12px;color:var(--muted);text-align:center;margin:0 0 8px}
+.paper-app{padding:0 22px 60px}
+.mast{display:flex;align-items:center;justify-content:space-between;padding:22px 0 14px;border-bottom:1px solid var(--rule);min-height:74px}
+.brand{font-size:27px;line-height:1;letter-spacing:-2px}
+.brand span{color:var(--ember)}
+.mast > span:last-child{font-size:12px;color:var(--muted)}
+h1,h2,h3{font-weight:400}
+button{font:inherit;color:inherit;background:none;border:0;min-height:44px;cursor:pointer}
+.entry{text-align:center;max-width:450px;margin:auto;padding:28px 0 20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.globe{width:min(72vw,300px);aspect-ratio:1}
+.entry h1{font-size:23px;line-height:1.25;letter-spacing:-1.5px;margin:6px 0 0}
+.entry p{color:var(--muted);margin:12px auto 16px;max-width:36ch}
+.primary{background:var(--ink);color:var(--sheet);padding:10px 22px;border-radius:3px}
+.primary span{margin-left:12px}
+.text-link{color:var(--muted);text-decoration:underline;text-underline-offset:5px;text-decoration-color:#aaa89a;font-size:13px}
+
+/* ── Proposed section ── reuses .page h2, details/summary and muted paragraph styles */
+.about{max-width:520px;margin:28px auto 0;padding-top:8px;text-align:left}
+.about h2{font-size:18px;letter-spacing:-.6px;margin:16px 0}
+.about > p{color:var(--muted);margin:14px 0}
+.about strong{font-weight:400;color:var(--ink)}
+details{border-top:1px solid var(--rule);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{padding:12px 0;cursor:pointer;min-height:44px}
+summary h3{display:inline;font-size:14px;margin:0}
+details p{color:var(--muted);margin:4px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 14px}
+th{font-weight:400;color:var(--muted);text-align:right;padding:6px 0;border-bottom:1px solid var(--rule)}
+td{text-align:right;padding:6px 0;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+.about small{display:block;color:var(--muted);font-size:12px;margin:18px 0 0}
+.scroll-hint{position:sticky;bottom:0;text-align:center;font-size:12px;color:var(--muted);background:linear-gradient(#fafaf700,var(--sheet) 60%);padding:18px 0 10px}
+</style>
+</head>
+<body>
+<div class="board">
+  <div>
+    <p class="phone-label">Welcome screen · 390 × 844 · scroll inside the frame</p>
+    <div class="phone">
+      <div class="paper-app">
+        <header class="mast"><span class="brand">airn’t<span>.</span></span><span>City edition</span></header>
+        <main>
+          <!-- Existing welcome screen, unchanged -->
+          <section class="entry">
+            <svg class="globe" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="#d4d2c6"/><ellipse cx="100" cy="100" rx="46" ry="92" fill="none" stroke="#d4d2c6"/><line x1="8" y1="100" x2="192" y2="100" stroke="#d4d2c6"/><text x="100" y="104" text-anchor="middle" font-size="10" fill="#66665b" font-family="Space Mono">existing globe</text></svg>
+            <h1>What’s in your air?</h1>
+            <p>Use your location to turn the air around you into a cigarette equivalent.</p>
+            <button class="primary">Use my location <span>↗</span></button>
+            <button class="text-link">Choose a city instead</button>
+          </section>
+
+          <!-- Proposed: below the fold, welcome phase only -->
+          <section class="about" aria-labelledby="about-title">
+            <h2 id="about-title">How many cigarettes is your air?</h2>
+            <p>airn’t turns live air quality into a cigarette equivalent. Berkeley Earth found that breathing <strong>22 µg/m³ of PM2.5</strong> for a day carries roughly the mortality risk of smoking one cigarette. So cigarettes per day ≈ PM2.5 ÷ 22.</p>
+
+            <details>
+              <summary><h3>AQI to cigarettes per day</h3></summary>
+              <table>
+                <thead><tr><th>US AQI</th><th>PM2.5 µg/m³</th><th>Cigarettes/day</th></tr></thead>
+                <tbody>
+                  <tr><td>50</td><td>12</td><td>0.5</td></tr>
+                  <tr><td>100</td><td>35</td><td>1.6</td></tr>
+                  <tr><td>150</td><td>55</td><td>2.5</td></tr>
+                  <tr><td>200</td><td>150</td><td>6.8</td></tr>
+                  <tr><td>300</td><td>250</td><td>11.4</td></tr>
+                  <tr><td>400</td><td>350</td><td>15.9</td></tr>
+                </tbody>
+              </table>
+              <p>Full-day outdoor exposure. Your edition adjusts for hours outside, activity and indoor air.</p>
+            </details>
+
+            <h2>Questions</h2>
+            <details>
+              <summary><h3>How many cigarettes is breathing polluted air equal to?</h3></summary>
+              <p>According to Berkeley Earth (Muller &amp; Muller, 2015), breathing air with a 24-hour average PM2.5 concentration of 22 µg/m³ carries roughly the same mortality risk as smoking 1 cigarette per day. So cigarettes per day ≈ PM2.5 ÷ 22.</p>
+            </details>
+            <details>
+              <summary><h3>How many cigarettes a day is AQI 150?</h3></summary>
+              <p>A US AQI of 150 corresponds to about 55 µg/m³ of PM2.5, which is roughly 2.5 cigarettes per day if you are exposed all day.</p>
+            </details>
+            <details>
+              <summary><h3>How many cigarettes a day is AQI 300?</h3></summary>
+              <p>A US AQI of 300 corresponds to about 250 µg/m³ of PM2.5, roughly 11 cigarettes per day with full-day outdoor exposure.</p>
+            </details>
+            <details>
+              <summary><h3>Does airn’t account for time spent indoors?</h3></summary>
+              <p>Yes. airn’t adjusts the raw figure for hours spent outdoors, breathing rate from activity level, and indoor infiltration (about 55% normally, 15% with a HEPA air purifier).</p>
+            </details>
+            <details>
+              <summary><h3>Where does airn’t get its air quality data?</h3></summary>
+              <p>Live PM2.5 and US AQI come from the Open-Meteo Air Quality API (Copernicus CAMS) with global coverage, optionally fused with WAQI (aqicn.org) ground-station readings.</p>
+            </details>
+            <details>
+              <summary><h3>Is the ‘should you smoke’ verdict medical advice?</h3></summary>
+              <p>No. It is a satirical behavioural-economics illustration based on the concave dose-response curve in Pope et al. (2009). Smoking is harmful at any air quality level.</p>
+            </details>
+
+            <small>Satire with sources, not medical advice.</small>
+          </section>
+        </main>
+      </div>
+      <div class="scroll-hint">↓ scroll for the proposed section</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="tag">Proposal · not approved</span>
+    <h1>How it works / FAQ: a section for search engines</h1>
+    <ul>
+      <li><strong>Why:</strong> Google renders the welcome screen, which has 28 words and no keywords. This adds about 330 words of real, visible content.</li>
+      <li><strong>Where:</strong> below the fold on the welcome screen only. The globe, the location flow and the pack opening stay as they are.</li>
+      <li><strong>Density:</strong> one heading and one short paragraph are visible. The table and FAQ answers sit in the same collapsed rows The science uses. Google still reads collapsed text.</li>
+      <li><strong>Styling:</strong> only existing tokens and patterns from <code>src/paper.css</code>, with no new colours, fonts or components.</li>
+      <li><strong>Copy:</strong> the FAQ text matches the page’s FAQ structured data word for word, as Google requires.</li>
+      <li><strong>To decide:</strong> placement (welcome screen vs. The science), whether the table starts open, and the last line.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

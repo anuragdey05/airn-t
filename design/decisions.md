@@ -24,6 +24,7 @@
 
 | Date | Decision | Scope |
 | --- | --- | --- |
+| 2026-12-14 | Search content section approved and authorized | "How many cigarettes is your air?" below the fold on the welcome screen only: one visible paragraph, collapsed AQI table, six collapsed FAQ rows matching the FAQ structured data, closing line "Satire with sources, not medical advice." Existing paper.css tokens and patterns only. See [seo-content.md](seo-content.md). |
 | 2026-11-21 | Bottom tab navigation selected | Compact bottom bar with buttons for Your air, Explore, and The science. Switch the active screen rather than stacking destinations or repeating full navigation in the content. |
 | 2026-11-21 | Revised pack sample approved | User accepted the focused pack motion/typography sample; carry its paper-and-charcoal construction, restrained typography, depth, rear-hinged opening, and cigarette movement into the connected preview. Sample data remains illustrative. |
 | 2026-11-21 | Space Mono approved | Free replacement for Apercu Mono; self-host Regular and Bold from Google Fonts with the OFL licence. Supersedes previous Apercu Mono selection. |

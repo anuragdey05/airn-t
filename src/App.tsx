@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Dialog } from "./components/Dialog";
 import { CityEdition } from "./components/CityEdition";
 import { LocationGlobe } from "./components/LocationGlobe";
+import { AboutAir } from "./components/AboutAir";
 import { EditionSearch } from "./components/EditionSearch";
 import { EditionShare } from "./components/EditionShare";
 import {
@@ -485,6 +486,7 @@ export default function App() {
             />
           ))
         )}
+        {phase === "welcome" && <AboutAir />}
       </main>
       {phase === "ready" && (
         <nav aria-label="Main navigation">
