@@ -30,4 +30,5 @@
 ## Links
 
 - App: https://airn-t.vercel.app/
+- FAQ and AQI table: https://airn-t.vercel.app/faq/
 - Source: https://github.com/anuragdey05/airn-t

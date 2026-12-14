@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>AQI to Cigarettes FAQ: How Many Cigarettes Is Your Air? · airn’t</title>
+    <meta name="description" content="How many cigarettes is AQI 150 or 300? An AQI to cigarettes-per-day table and answers on the Berkeley Earth 22 µg/m³ PM2.5 rule, indoor air and data sources." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#FAFAF7" />
+    <meta name="color-scheme" content="light" />
+    <link rel="canonical" href="https://airn-t.vercel.app/faq/" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="airn’t" />
+    <meta property="og:title" content="AQI to cigarettes: the airn’t FAQ" />
+    <meta property="og:description" content="How many cigarettes is the air you’re breathing? The 22 µg/m³ PM2.5 rule, an AQI table and how airn’t calculates it." />
+    <meta property="og:url" content="https://airn-t.vercel.app/faq/" />
+    <meta property="og:image" content="https://airn-t.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="airn’t logo — serif wordmark above a lit cigarette with rising smoke" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AQI to cigarettes: the airn’t FAQ" />
+    <meta name="twitter:description" content="The 22 µg/m³ PM2.5 rule, an AQI table and how airn’t calculates it." />
+    <meta name="twitter:image" content="https://airn-t.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="airn’t logo — serif wordmark above a lit cigarette with rising smoke" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "FAQPage",
+          "@id": "https://airn-t.vercel.app/faq/#faq",
+          "url": "https://airn-t.vercel.app/faq/",
+          "isPartOf": { "@id": "https://airn-t.vercel.app/#website" },
+          "about": { "@id": "https://airn-t.vercel.app/#app" },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How many cigarettes is breathing polluted air equal to?",
+              "acceptedAnswer": { "@type": "Answer", "text": "According to Berkeley Earth (Muller & Muller, 2015), breathing air with a 24-hour average PM2.5 concentration of 22 µg/m³ carries roughly the same mortality risk as smoking 1 cigarette per day. So cigarettes per day ≈ PM2.5 ÷ 22." }
+            },
+            {
+              "@type": "Question",
+              "name": "How many cigarettes a day is AQI 150?",
+              "acceptedAnswer": { "@type": "Answer", "text": "A US AQI of 150 corresponds to about 55 µg/m³ of PM2.5, which is roughly 2.5 cigarettes per day if you are exposed all day." }
+            },
+            {
+              "@type": "Question",
+              "name": "How many cigarettes a day is AQI 300?",
+              "acceptedAnswer": { "@type": "Answer", "text": "A US AQI of 300 corresponds to about 250 µg/m³ of PM2.5, roughly 11 cigarettes per day with full-day outdoor exposure." }
+            },
+            {
+              "@type": "Question",
+              "name": "Does airn't account for time spent indoors?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. airn't adjusts the raw figure for hours spent outdoors, breathing rate from activity level, and indoor infiltration (about 55% normally, 15% with a HEPA air purifier)." }
+            },
+            {
+              "@type": "Question",
+              "name": "Where does airn't get its air quality data?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Live PM2.5 and US AQI come from the Open-Meteo Air Quality API (Copernicus CAMS) with global coverage, optionally fused with WAQI (aqicn.org) ground-station readings." }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the 'should you smoke' verdict medical advice?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. It is a satirical behavioural-economics illustration based on the concave dose-response curve in Pope et al. (2009). Smoking is harmful at any air quality level." }
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "airn't", "item": "https://airn-t.vercel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://airn-t.vercel.app/faq/" }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preload" href="/fonts/SpaceMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <script type="module" src="/src/faq.ts"></script>
+  </head>
+  <body>
+    <div class="paper-app">
+      <header class="mast">
+        <a class="brand" href="/">airn’t<span>.</span></a>
+        <span>FAQ</span>
+      </header>
+      <main>
+        <article class="page about">
+          <a class="back" href="/">← Check your air</a>
+          <h1>How many cigarettes is your air?</h1>
+          <p>airn’t turns live air quality into a cigarette equivalent. Berkeley Earth found that breathing <strong>22 µg/m³ of PM2.5</strong> for a day carries roughly the mortality risk of smoking one cigarette. So cigarettes per day ≈ PM2.5 ÷ 22.</p>
+
+          <h2>AQI to cigarettes per day</h2>
+          <table>
+            <thead><tr><th scope="col">US AQI</th><th scope="col">PM2.5 µg/m³</th><th scope="col">Cigarettes/day</th></tr></thead>
+            <tbody>
+              <tr><td>50</td><td>12</td><td>0.5</td></tr>
+              <tr><td>100</td><td>35</td><td>1.6</td></tr>
+              <tr><td>150</td><td>55</td><td>2.5</td></tr>
+              <tr><td>200</td><td>150</td><td>6.8</td></tr>
+              <tr><td>300</td><td>250</td><td>11.4</td></tr>
+              <tr><td>400</td><td>350</td><td>15.9</td></tr>
+            </tbody>
+          </table>
+          <p>Full-day outdoor exposure. Your edition adjusts for hours outside, activity and indoor air.</p>
+
+          <h2>Questions</h2>
+          <div class="faq">
+            <details>
+              <summary><h3>How many cigarettes is breathing polluted air equal to?</h3></summary>
+              <p>According to Berkeley Earth (Muller &amp; Muller, 2015), breathing air with a 24-hour average PM2.5 concentration of 22 µg/m³ carries roughly the same mortality risk as smoking 1 cigarette per day. So cigarettes per day ≈ PM2.5 ÷ 22.</p>
+            </details>
+            <details>
+              <summary><h3>How many cigarettes a day is AQI 150?</h3></summary>
+              <p>A US AQI of 150 corresponds to about 55 µg/m³ of PM2.5, which is roughly 2.5 cigarettes per day if you are exposed all day.</p>
+            </details>
+            <details>
+              <summary><h3>How many cigarettes a day is AQI 300?</h3></summary>
+              <p>A US AQI of 300 corresponds to about 250 µg/m³ of PM2.5, roughly 11 cigarettes per day with full-day outdoor exposure.</p>
+            </details>
+            <details>
+              <summary><h3>Does airn't account for time spent indoors?</h3></summary>
+              <p>Yes. airn't adjusts the raw figure for hours spent outdoors, breathing rate from activity level, and indoor infiltration (about 55% normally, 15% with a HEPA air purifier).</p>
+            </details>
+            <details>
+              <summary><h3>Where does airn't get its air quality data?</h3></summary>
+              <p>Live PM2.5 and US AQI come from the Open-Meteo Air Quality API (Copernicus CAMS) with global coverage, optionally fused with WAQI (aqicn.org) ground-station readings.</p>
+            </details>
+            <details>
+              <summary><h3>Is the 'should you smoke' verdict medical advice?</h3></summary>
+              <p>No. It is a satirical behavioural-economics illustration based on the concave dose-response curve in Pope et al. (2009). Smoking is harmful at any air quality level.</p>
+            </details>
+          </div>
+
+          <a class="primary" href="/">Check your air <span>↗</span></a>
+          <small>Satire with sources, not medical advice.</small>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

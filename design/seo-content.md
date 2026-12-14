@@ -1,6 +1,6 @@
 # Search content section
 
-Status: approved and authorized for implementation on 2026-12-14, with the recommendations below. Preview: [seo-section-preview.html](../seo-section-preview.html) (open it through `npm run dev` at `/seo-section-preview.html` so the fonts load).
+Status: built 2026-12-14 as a separate page at `/faq/` (`faq/index.html`), at the user’s direction; the welcome screen only links to it. The welcome-screen placement below is superseded. Preview: [seo-section-preview.html](../seo-section-preview.html) (open it through `npm run dev` at `/seo-section-preview.html` so the fonts load).
 
 ## Problem
 

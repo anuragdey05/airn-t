@@ -58,7 +58,9 @@
         {
           "@type": "WebApplication",
           "@id": "https://airn-t.vercel.app/#app",
-          "isPartOf": { "@id": "https://airn-t.vercel.app/#website" },
+          "isPartOf": {
+            "@id": "https://airn-t.vercel.app/#website"
+          },
           "name": "airn't",
           "url": "https://airn-t.vercel.app/",
           "image": "https://airn-t.vercel.app/og-image.png",
@@ -66,7 +68,11 @@
           "applicationCategory": "HealthApplication",
           "operatingSystem": "Any (web browser)",
           "isAccessibleForFree": true,
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
           "description": "Converts live AQI / PM2.5 for any location into equivalent cigarettes smoked per day (22 µg/m³ PM2.5 ≈ 1 cigarette/day, Berkeley Earth 2015), with city comparison, 7-day trends and a satirical marginal-utility smoking verdict based on Pope et al. (2009).",
           "featureList": [
             "Live AQI to cigarettes-per-day conversion from GPS or IP location",
@@ -76,46 +82,33 @@
             "Marginal-utility 'should you smoke' verdict backed by Pope et al. 2009 and Becker & Murphy 1988"
           ],
           "citation": [
-            { "@type": "CreativeWork", "name": "Air Pollution and Cigarette Equivalence", "author": "Richard A. Muller, Elizabeth A. Muller", "datePublished": "2015", "url": "https://berkeleyearth.org/air-pollution-and-cigarette-equivalence/" },
-            { "@type": "ScholarlyArticle", "name": "Cardiovascular Mortality and Exposure to Airborne Fine Particulate Matter and Cigarette Smoke", "author": "C. Arden Pope III et al.", "datePublished": "2009", "url": "https://doi.org/10.1161/CIRCULATIONAHA.109.857888" },
-            { "@type": "ScholarlyArticle", "name": "A Theory of Rational Addiction", "author": "Gary S. Becker, Kevin M. Murphy", "datePublished": "1988", "url": "https://doi.org/10.1086/261558" },
-            { "@type": "ScholarlyArticle", "name": "Prospect Theory: An Analysis of Decision under Risk", "author": "Daniel Kahneman, Amos Tversky", "datePublished": "1979", "url": "https://doi.org/10.2307/1914185" }
-          ]
-        },
-        {
-          "@type": "FAQPage",
-          "@id": "https://airn-t.vercel.app/#faq",
-          "isPartOf": { "@id": "https://airn-t.vercel.app/#website" },
-          "mainEntity": [
             {
-              "@type": "Question",
-              "name": "How many cigarettes is breathing polluted air equal to?",
-              "acceptedAnswer": { "@type": "Answer", "text": "According to Berkeley Earth (Muller & Muller, 2015), breathing air with a 24-hour average PM2.5 concentration of 22 µg/m³ carries roughly the same mortality risk as smoking 1 cigarette per day. So cigarettes per day ≈ PM2.5 ÷ 22." }
+              "@type": "CreativeWork",
+              "name": "Air Pollution and Cigarette Equivalence",
+              "author": "Richard A. Muller, Elizabeth A. Muller",
+              "datePublished": "2015",
+              "url": "https://berkeleyearth.org/air-pollution-and-cigarette-equivalence/"
             },
             {
-              "@type": "Question",
-              "name": "How many cigarettes a day is AQI 150?",
-              "acceptedAnswer": { "@type": "Answer", "text": "A US AQI of 150 corresponds to about 55 µg/m³ of PM2.5, which is roughly 2.5 cigarettes per day if you are exposed all day." }
+              "@type": "ScholarlyArticle",
+              "name": "Cardiovascular Mortality and Exposure to Airborne Fine Particulate Matter and Cigarette Smoke",
+              "author": "C. Arden Pope III et al.",
+              "datePublished": "2009",
+              "url": "https://doi.org/10.1161/CIRCULATIONAHA.109.857888"
             },
             {
-              "@type": "Question",
-              "name": "How many cigarettes a day is AQI 300?",
-              "acceptedAnswer": { "@type": "Answer", "text": "A US AQI of 300 corresponds to about 250 µg/m³ of PM2.5, roughly 11 cigarettes per day with full-day outdoor exposure." }
+              "@type": "ScholarlyArticle",
+              "name": "A Theory of Rational Addiction",
+              "author": "Gary S. Becker, Kevin M. Murphy",
+              "datePublished": "1988",
+              "url": "https://doi.org/10.1086/261558"
             },
             {
-              "@type": "Question",
-              "name": "Does airn't account for time spent indoors?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Yes. airn't adjusts the raw figure for hours spent outdoors, breathing rate from activity level, and indoor infiltration (about 55% normally, 15% with a HEPA air purifier)." }
-            },
-            {
-              "@type": "Question",
-              "name": "Where does airn't get its air quality data?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Live PM2.5 and US AQI come from the Open-Meteo Air Quality API (Copernicus CAMS) with global coverage, optionally fused with WAQI (aqicn.org) ground-station readings." }
-            },
-            {
-              "@type": "Question",
-              "name": "Is the 'should you smoke' verdict medical advice?",
-              "acceptedAnswer": { "@type": "Answer", "text": "No. It is a satirical behavioural-economics illustration based on the concave dose-response curve in Pope et al. (2009). Smoking is harmful at any air quality level." }
+              "@type": "ScholarlyArticle",
+              "name": "Prospect Theory: An Analysis of Decision under Risk",
+              "author": "Daniel Kahneman, Amos Tversky",
+              "datePublished": "1979",
+              "url": "https://doi.org/10.2307/1914185"
             }
           ]
         }
@@ -152,19 +145,7 @@
           <li>7-day history, 3-day forecast, and yearly pack equivalents</li>
           <li>A satirical “should you light up?” verdict based on Pope et al. (2009) and Becker &amp; Murphy (1988)</li>
         </ul>
-        <h2 style="font-size:22px">FAQ</h2>
-        <h3>How many cigarettes is breathing polluted air equal to?</h3>
-        <p>According to Berkeley Earth (Muller &amp; Muller, 2015), breathing air with a 24-hour average PM2.5 concentration of 22 µg/m³ carries roughly the same mortality risk as smoking 1 cigarette per day. So cigarettes per day ≈ PM2.5 ÷ 22.</p>
-        <h3>How many cigarettes a day is AQI 150?</h3>
-        <p>A US AQI of 150 corresponds to about 55 µg/m³ of PM2.5, which is roughly 2.5 cigarettes per day if you are exposed all day.</p>
-        <h3>How many cigarettes a day is AQI 300?</h3>
-        <p>A US AQI of 300 corresponds to about 250 µg/m³ of PM2.5, roughly 11 cigarettes per day with full-day outdoor exposure.</p>
-        <h3>Does airn't account for time spent indoors?</h3>
-        <p>Yes. airn't adjusts the raw figure for hours spent outdoors, breathing rate from activity level, and indoor infiltration (about 55% normally, 15% with a HEPA air purifier).</p>
-        <h3>Where does airn't get its air quality data?</h3>
-        <p>Live PM2.5 and US AQI come from the Open-Meteo Air Quality API (Copernicus CAMS) with global coverage, optionally fused with WAQI (aqicn.org) ground-station readings.</p>
-        <h3>Is the 'should you smoke' verdict medical advice?</h3>
-        <p>No. It is a satirical behavioural-economics illustration based on the concave dose-response curve in Pope et al. (2009). Smoking is harmful at any air quality level.</p>
+        <p><a href="/faq/">How it works &amp; FAQ: AQI to cigarettes explained</a></p>
         <noscript><p>Enable JavaScript to see live air quality for your location.</p></noscript>
       </main>
     </div>

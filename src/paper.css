@@ -496,29 +496,21 @@ select {
   background: var(--ember);
 }
 
-/* Welcome-screen search content (design/seo-content.md): reuses the .page and details patterns. */
-.about {
-  max-width: 520px;
-  margin: clamp(20px, 6vh, 48px) auto 0;
-  padding-top: 8px;
+/* Static /faq/ page (design/seo-content.md): reuses the .page and details patterns. */
+.mast a.brand {
+  color: inherit;
+  text-decoration: none;
 }
-.about h2 {
-  font-size: 18px;
-  letter-spacing: -0.6px;
-  margin: 16px 0;
-}
-.about > p,
-.about small {
+.faq-link {
   color: var(--muted);
-}
-.about > p {
-  margin: 14px 0;
+  font-size: 12px;
+  margin-top: 4px;
 }
 .about strong {
   font-weight: 400;
   color: var(--ink);
 }
-.about details:last-of-type {
+.about .faq {
   border-bottom: 1px solid var(--rule);
 }
 .about summary h3 {
@@ -550,8 +542,14 @@ select {
 .about td:first-child {
   text-align: left;
 }
+.about a.primary {
+  display: inline-block;
+  margin-top: 28px;
+  text-decoration: none;
+}
 .about small {
   display: block;
+  color: var(--muted);
   font-size: 12px;
   margin: 18px 0 0;
 }
